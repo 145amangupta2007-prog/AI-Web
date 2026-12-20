@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fake News Detection System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">🛡️ TruthCheck AI</div>
+        <p>AI Based Fake News Detection System</p>
+    </header>
+
+    <main class="container">
+
+        <h1>Fake News Detector</h1>
+
+        <p class="subtitle">
+            Check whether a news article is likely Real or Fake
+            using Artificial Intelligence.
+        </p>
+
+        <div class="input-box">
+
+            <label for="language">Select News Language</label>
+
+            <select id="language">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+            </select>
+
+            <label for="news">Enter Your News</label>
+
+            <textarea id="news"
+                placeholder="Paste your news here..."
+                rows="8"></textarea>
+
+            <button id="checkBtn" onclick="checkNews()">
+                🔍 Check News
+            </button>
+
+            <p id="message"></p>
+
+        </div>
+
+        <div id="result" class="result hidden">
+
+            <h2>Detection Result</h2>
+
+            <h3 id="prediction"></h3>
+
+            <p id="confidence"></p>
+
+            <p id="details"></p>
+
+        </div>
+
+        <div class="info">
+            <h3>How It Works</h3>
+            <p>
+                Our system uses Machine Learning and Natural
+                Language Processing to analyze news content.
+            </p>
+        </div>
+
+        <p class="disclaimer">
+            Disclaimer: AI predictions are not final proof.
+            Always verify news from trusted sources.
+        </p>
+
+    </main>
+
+    <footer>
+        © 2026 TruthCheck AI | AI News Verification
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
