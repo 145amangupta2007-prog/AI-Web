@@ -1,3 +1,4 @@
+
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import joblib
@@ -6,7 +7,6 @@ import os
 app = Flask(__name__)
 CORS(app)
 
-# Load trained AI model
 MODEL_PATH = "model.joblib"
 VECTORIZER_PATH = "vectorizer.joblib"
 
@@ -33,7 +33,7 @@ def home():
 def health():
     return jsonify({
         "status": "online",
-        "model_loaded": model is not None
+        "model_loaded": model is not None and vectorizer is not None
     })
 
 
@@ -62,28 +62,32 @@ def predict():
 
     try:
         news_vector = vectorizer.transform([news])
-        prediction = model.predict(news_vector)[0]
+        prediction = str(model.predict(news_vector)[0]).lower()
+
+        if prediction in ["fake", "0"]:
+            label = "Likely Fake"
+        elif prediction in ["real", "1"]:
+            label = "Likely Real"
+        else:
+            label = "Unverified"
+
+        confidence = None
 
         if hasattr(model, "predict_proba"):
             probabilities = model.predict_proba(news_vector)[0]
             confidence = round(float(max(probabilities)) * 100, 2)
-        else:
-            confidence = None
-
-        label = str(prediction)
-
-        if label.lower() in ["fake", "0"]:
-            label = "Likely Fake"
-        elif label.lower() in ["real", "1"]:
-            label = "Likely Real"
 
         return jsonify({
             "label": label,
             "confidence": confidence,
-            "message": "AI prediction only. Verify with trusted sources."
+            "message": (
+                "This is an AI prediction, not factual verification. "
+                "Check reliable sources before trusting the news."
+            )
         })
 
     except Exception as e:
+        print("Prediction error:", e)
         return jsonify({
             "error": "Prediction failed."
         }), 500
