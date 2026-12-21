@@ -9,7 +9,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
 
 # Dataset location
-DATASET_PATH = "dataset/news.csv"
+DATASET_PATH = "news.csv"
 
 # Load dataset
 if not os.path.exists(DATASET_PATH):
