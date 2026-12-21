@@ -21,7 +21,7 @@ async function checkNews() {
     try {
 
         const response = await fetch(
-            "https://YOUR-RENDER-URL.onrender.com/predict",
+            "https://ai-web-backend-qxoc.onrender.com/predict",
             {
                 method: "POST",
                 headers: {
